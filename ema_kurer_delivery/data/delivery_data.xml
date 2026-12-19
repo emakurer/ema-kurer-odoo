@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="product_product_ema_kurer_delivery" model="product.product">
+        <field name="name">EMA Kurer Delivery</field>
+        <field name="default_code">EMA_KURER</field>
+        <field name="type">service</field>
+        <field name="sale_ok" eval="False"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="list_price">49.0</field>
+        <field name="invoice_policy">order</field>
+        <field name="description_sale">Evening delivery 18:15–22:30 on Zealand. Dry parcels only.</field>
+    </record>
+
+    <record id="delivery_carrier_ema_kurer" model="delivery.carrier">
+        <field name="name">EMA Kurer – levering i aften</field>
+        <field name="delivery_type">ema_kurer</field>
+        <field name="integration_level">rate_and_ship</field>
+        <field name="product_id" ref="product_product_ema_kurer_delivery"/>
+        <field name="ema_api_url">https://api.emakurer.dk</field>
+        <field name="ema_rate_price">49.0</field>
+        <field name="ema_cutoff_time">15:00</field>
+        <field name="max_weight">11</field>
+        <field name="country_ids" eval="[(4, ref('base.dk'))]"/>
+        <field name="carrier_description">Hjemmelevering i aften kl. 18:15–22:30 på Sjælland. Kun tørre pakker.</field>
+    </record>
+</odoo>

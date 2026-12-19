@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_picking_form_ema_kurer" model="ir.ui.view">
+        <field name="name">stock.picking.form.ema.kurer</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='carrier_tracking_ref']" position="after">
+                <field name="ema_tracking_url" widget="url" invisible="not ema_tracking_url"/>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_ema_kurer_download_label"
+                        type="object"
+                        string="Print EMA label"
+                        invisible="delivery_type != 'ema_kurer' or not carrier_tracking_ref"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
